@@ -690,7 +690,7 @@ fun HomeArtists(
                                             }
                                         },
                                         onLongClick = {
-                                            menuState.display { LocalArtistItemMenu(navController = navController, artist = artist).MenuComponent() }
+                                            menuState.display { LocalArtistItemMenu(artist = artist).MenuComponent() }
                                         }
                                     ),
                                     disableScrollingText = disableScrollingText,
