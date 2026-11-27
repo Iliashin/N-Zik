@@ -169,6 +169,7 @@ object Innertube {
         defaultRequest {
             url("https://music.youtube.com/youtubei/v1/")
             header("Accept", "application/json")
+            header("Accept-Language", "en-FI,en;q=0.9")
             header("Cache-Control", "no-cache")
         }
     }
@@ -231,7 +232,7 @@ object Innertube {
         client.close()
         client = createClient()
         innerTubeX = com.metrolist.innertubex.InnerTube(client).also { replacement ->
-            replacement.locale = session.locale
+            replacement.locale = com.metrolist.innertubex.models.YouTubeLocale(gl = "FI", hl = "en")
             replacement.replaceSession(
                 cookie = session.cookie,
                 visitorData = session.visitorData,
