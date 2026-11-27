@@ -26,7 +26,7 @@ import java.io.IOException
  */
 object Store {
 
-    private const val DEFAULT_COOKIE = "PREF=hl=en&tz=UTC; SOCS=CAI"
+    private const val DEFAULT_COOKIE = "PREF=hl=en&gl=FI&tz=Europe%2FHelsinki; SOCS=CAI"
     private const val YT_WATCH_URL = "https://www.youtube.com/watch?v=dQw4w9WgXcQ&bpctr=9999999999&has_verified=1"
 
     private val fetchMutex = Mutex()
