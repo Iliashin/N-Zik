@@ -74,24 +74,8 @@ jobs:
           path: upstream/unsigned
           merge-multiple: true
 
-      - name: Sign APKs
-        uses: Tlaster/android-sign@1c5bf4b2fa309acb0c0ae0bf9379ab458f14d5b1 # v1.2.2
-        with:
-          releaseDirectory: upstream/unsigned
-          signingKeyBase64: "${{ secrets.RELEASE_KEYSTORE }}"
-          keyStorePassword: "${{ secrets.RELEASE_KEYSTORE_PASSWD }}"
-          alias: "${{ secrets.RELEASE_KEY_ALIAS }}"
-          keyPassword: "${{ secrets.RELEASE_KEY_PASSWD }}"
-          output: signed
-        env:
-          BUILD_TOOLS_VERSION: "34.0.0"
-
-      - name: Remove trails     # remove "-signed"
-        run: |
-          for filename in signed/*.apk; do mv "$filename" "${filename//-signed}"; done
-
       - name: Upload for release
         uses: actions/upload-artifact@v7
         with:
           name: signed-apks
-          path: signed/*.apk
+          path: upstream/unsigned/*.apk
