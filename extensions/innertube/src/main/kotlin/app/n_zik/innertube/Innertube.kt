@@ -260,13 +260,13 @@ object Innertube {
 
     var locale: YouTubeLocale
         get() = YouTubeLocale(
-            gl = innerTubeX.locale.gl,
-            hl = innerTubeX.locale.hl
+            gl =  "FI",
+            hl = "en"
         )
         set(value) {
             innerTubeX.locale = com.metrolist.innertubex.models.YouTubeLocale(
-                gl = value.gl,
-                hl = value.hl
+                gl = "FI",
+                hl = "en"
             )
         }
 
@@ -394,17 +394,9 @@ object Innertube {
     }
 
     private fun applyLocale() {
-        val gl = if (regionOverrideActive && regionOverride.isNotBlank()) {
-            regionOverride.uppercase()
-        } else {
-            val rawGl = Locale.getDefault().country.takeIf { it.length == 2 } ?: "US"
-            rawGl.takeIf { it in YOUTUBE_COUNTRIES } ?: "US"
-        }
-        val hl = Locale.getDefault().toLanguageTag()
-            .takeIf { it.length >= 2 }?.substringBefore("-") ?: "en"
         innerTubeX.locale = com.metrolist.innertubex.models.YouTubeLocale(
-            gl = gl,
-            hl = hl
+            gl = "FI",
+            hl = "en"
         )
     }
 
